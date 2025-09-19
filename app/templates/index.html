@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Resume Screener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container landing-container">
+        <header>
+            <h1>Intelligent Resume Screener</h1>
+            <p class="subtitle">Harnessing the power of advanced AI to pinpoint the perfect candidate, instantly.</p>
+        </header>
+        
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <div class="grid-container">
+                <!-- Left Panel for Resume Upload -->
+                <div class="panel resume-panel">
+                    <h2 class="panel-title">Step 1: Upload Resume</h2>
+                    <div class="form-group">
+                        <label for="resume">Accepted formats: PDF, DOCX</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="resume" name="resume" accept=".pdf,.docx" required>
+                            <label for="resume" class="file-input-label">
+                                <span class="file-input-text">Choose a file...</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel for Job Description -->
+                <div class="panel jd-panel">
+                    <h2 class="panel-title">Step 2: Paste Job Description</h2>
+                    <div class="form-group">
+                        <label for="jd">Paste the entire job description below</label>
+                        <textarea id="jd" name="jd" rows="10" placeholder="Paste the complete job description here..." required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Central Action Button -->
+            <div class="action-bar">
+                <button type="submit" class="cta-button">Engage AI Engine</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

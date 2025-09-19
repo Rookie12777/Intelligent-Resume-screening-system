@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - Intelligent Resume Screener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1>Intelligent Summary Sheet</h1>
+            <p class="subtitle">AI-powered insights for: <strong>{{ results.resume_filename }}</strong></p>
+        </header>
+
+        <!-- Main Results Grid -->
+        <div class="results-grid-container">
+
+            <!-- Left Column: The Verdict -->
+            <div class="panel verdict-panel">
+                <h2 class="panel-title">The Verdict</h2>
+                <div class="verdict-item">
+                    <span class="metric-title">AI Recommendation</span>
+                    <span class="recommendation-badge {{ results.recommendation.lower().replace(' ', '-') }}">{{ results.recommendation }}</span>
+                </div>
+                <div class="verdict-item">
+                    <span class="metric-title">Skill Match Score</span>
+                    <div class="score-circle">
+                        <span class="score-value">{{ results.score }}%</span>
+                    </div>
+                </div>
+
+                <!-- NEW: Experience Analysis Section -->
+                <div class="verdict-item experience-verdict">
+                    <span class="metric-title">Experience Analysis</span>
+                    <div class="experience-details">
+                        <span>Required: <strong>{{ results.experience.required_years }}+ Years</strong></span>
+                        <span>Candidate: <strong>~{{ results.experience.candidate_years }} Years</strong></span>
+                    </div>
+                    <span class="recommendation-badge {{ results.experience.verdict.lower() }}">{{ results.experience.verdict }}</span>
+                </div>
+                
+                <div class="verdict-item">
+                    <span class="metric-title">Shareable Report</span>
+                    <a href="/download-report/{{ results.resume_filename }}" class="cta-button download-button">Download PDF Report</a>
+                </div>
+            </div>
+
+            <!-- Center Column: AI Narrative -->
+            <div class="panel summary-panel">
+                <h2 class="panel-title">AI Candidate Summary</h2>
+                <div class="summary-prose">
+                    <p class="summary-text">{{ results.summary }}</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Deep Dive -->
+            <div class="panel skills-panel">
+                <h2 class="panel-title">Detailed Skill Analysis</h2>
+                <div class="skills-grid">
+                    <div class="skills-column">
+                        <h3>Matched ({{ results.matched_skills|length }})</h3>
+                        <div class="skills-box">
+                            {% for skill in results.matched_skills %}
+                                <span class="skill-tag matched">{{ skill }}</span>
+                            {% else %}<p class="no-skills">None</p>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="skills-column">
+                        <h3>In Resume ({{ results.resume_skills|length }})</h3>
+                        <div class="skills-box">
+                             {% for skill in results.resume_skills %}
+                                <span class="skill-tag">{{ skill }}</span>
+                            {% else %}<p class="no-skills">None</p>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="skills-column">
+                        <h3>In Job Desc. ({{ results.jd_skills|length }})</h3>
+                        <div class="skills-box">
+                             {% for skill in results.jd_skills %}
+                                <span class="skill-tag jd">{{ skill }}</span>
+                            {% else %}<p class="no-skills">None</p>{% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-bar">
+             <a href="/" class="cta-button">Analyze Another Resume</a>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

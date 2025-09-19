@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
+torch
+transformers
+sentence-transformers
+spacy
+pandas
+pypdf2
+python-docx

@@ -1,0 +1,25 @@
+# Python virtual environment
+venv/
+/venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Environment variables
+.env
+
+# AI Model Cache (VERY IMPORTANT!)
+# These folders can be gigabytes in size and should never be uploaded
+/cache/
+/models/custom_ner_model/ # If you were to train one
+
+# Uploaded data (for privacy and size)
+ml_pipeline/data/resumes/*
+!ml_pipeline/data/resumes/.gitkeep

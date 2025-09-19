@@ -1,0 +1,57 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#00F2FE" d="M48.2,-59.5C62.5,-49,74.3,-33.5,77.4,-16.1C80.5,1.2,75,19.3,66.1,35.5C57.2,51.7,44.9,66,29.9,73.6C14.9,81.2,-2.8,82.1,-19.8,76.5C-36.8,70.9,-53.1,58.8,-64.1,43.4C-75.1,28,-80.8,9.3,-78.9,-8.3C-77,-25.9,-67.5,-42.4,-54,-52.3C-40.5,-62.2,-23,-65.4,-6.9,-64.1C9.2,-62.8,18.4,-57.1,28.2,-54.6C38,-52,48.2,-59.5,48.2,-59.5" transform="translate(100 100)" />
+</svg>```
+
+**2. Update the HTML File for the New Structure**
+
+*   **Action:** Replace the entire content of your `index.html` file.
+*   **Location:** `app/templates/index.html`
+*   **Code:** This new version includes the background elements and links a new JavaScript file for the interactive effects.
+
+**File: `app/templates/index.html` (New Version)**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Resume Screener</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <!-- Background parallax elements -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+
+    <div class="container">
+        <header>
+            <h1>Intelligent Resume Screener</h1>
+            <p class="subtitle">Harnessing the power of advanced AI to pinpoint the perfect candidate, instantly.</p>
+        </header>
+        <main>
+            <div class="glass-box">
+                <h2>Begin Analysis</h2>
+                <p>Provide a resume and job description to witness the future of recruitment.</p>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="resume">Upload Resume (PDF, DOCX)</label>
+                        <input type="file" id="resume" name="resume" accept=".pdf,.docx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jd">Paste Job Description</label>
+                        <textarea id="jd" name="jd" rows="8" placeholder="Paste the complete job description here..." required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Engage AI Engine</button>
+                </form>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2025 Intelligent Resume Screener. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for parallax effect -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
